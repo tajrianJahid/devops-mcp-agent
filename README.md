@@ -23,31 +23,6 @@ Claude calls the server's `check_url_health` and `search_runbooks` tools (a real
 
 ![Claude Code calling the devops MCP server's tools](docs/demo-claude-code.png)
 
-### Example session with the agent CLI
-
-```text
-you › Our staging API feels slow. Is https://staging.example.com/health OK, and what should I check?
-  → check_url_health
-  → search_runbooks
-
-The health endpoint returned 200 but took 2,340 ms, which is slow.
-From the "EC2 instance with high CPU" runbook:
-- Check whether the instance is a burstable type (t3/t4g) and out of CPU credits
-- Find the busy process with SSM Session Manager and `top`
-...
-
-you › Notify the on-call webhook that asset 42 was updated
-  → preview_webhook
-The webhook will be sent to https://webhook.site/<token>?entity=42 (filter matched, host allowlisted).
-
-⚠️  The agent wants to run "send_webhook" with: { ... }
-Allow this action? (y/N) y
-  → send_webhook
-Sent successfully (HTTP 200, 1 attempt).
-```
-
-*(Illustrative output. Responses vary.)*
-
 ## Architecture
 
 ```mermaid
