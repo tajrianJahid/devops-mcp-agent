@@ -1,0 +1,33 @@
+{
+  "name": "devops-mcp-agent",
+  "version": "0.1.0",
+  "description": "A DevOps assistant AI agent built on Claude and a custom MCP server: URL health checks, runbook search (RAG), AWS EC2/S3 lookups and templated webhooks with human approval.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "dev": "node --env-file-if-exists=.env --import tsx src/agent/index.ts",
+    "agent": "node --env-file-if-exists=.env dist/agent/index.js",
+    "server": "node --env-file-if-exists=.env dist/server/index.js",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/server/index.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@aws-sdk/client-ec2": "^3.1188.0",
+    "@aws-sdk/client-s3": "^3.1188.0",
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
